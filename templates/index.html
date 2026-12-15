@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haven · Boarding Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span><span>haven<span class="brand-sub">BOARDING MANAGER</span></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav><a class="nav-link active" href="#overview" data-section="overview"><span class="nav-icon">▦</span> Overview</a><a class="nav-link" href="#new-bill" data-section="new-bill"><span class="nav-icon">＋</span> Add monthly bill</a><a class="nav-link" href="#history" data-section="history"><span class="nav-icon">◷</span> Billing history</a></nav>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><strong>Simple monthly tracking</strong><p>Keep every boarding expense organised in one place.</p></div><div class="profile"><div class="avatar">HM</div><div><strong>House Manager</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="today" id="today"></span><div class="top-avatar">HM</div></div></header>
+    <section class="page-section active-section" id="overview">
+      <div class="welcome-row"><div><div class="eyebrow">YOUR PROPERTY AT A GLANCE</div><h1>Good evening <span>✦</span></h1><p class="muted">Here’s your monthly boarding expense overview.</p></div><button class="primary-btn" onclick="showSection('new-bill')"><span>＋</span> Add monthly bill</button></div>
+      <div class="stats-grid">
+        <article class="stat-card dark-card"><div class="stat-top"><span>Total recorded expenses</span><span class="stat-symbol">↗</span></div><div class="stat-value" id="statTotal">LKR 0</div><div class="stat-foot"><span class="dot-light"></span> Across all saved months</div><div class="card-decoration"></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Billing records</span><span class="stat-icon lavender">▤</span></div><div class="stat-value" id="statCount">0</div><div class="stat-foot">Monthly records saved</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Average monthly bill</span><span class="stat-icon mint">⌁</span></div><div class="stat-value" id="statAverage">LKR 0</div><div class="stat-foot">Based on saved records</div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel expense-panel"><div class="panel-heading"><div><h2>Monthly cost breakdown</h2><p>Understand what makes up your monthly bill.</p></div><span class="tag">LATEST RECORD</span></div><div id="breakdown"><div class="empty-state small-empty">Add your first monthly bill to see the breakdown.</div></div></article>
+        <article class="panel rent-panel"><div class="panel-heading"><div><h2>Fixed monthly rent</h2><p>Your base boarding charge</p></div><span class="rent-house">⌂</span></div><div class="rent-amount">LKR 25,000</div><div class="rent-note"><span class="green-check">✓</span> Fixed amount used in every calculation</div><div class="rent-illustration"><span>⌂</span><div></div><div></div><div></div></div></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-heading"><div><h2>Recent billing activity</h2><p>Your latest monthly records.</p></div><button class="text-btn" onclick="showSection('history')">View all <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>BILLING MONTH</th><th>WATER</th><th>ELECTRICITY</th><th>OTHER</th><th>TOTAL</th><th></th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty-cell">No billing records yet. Add your first month.</td></tr></tbody></table></div></article>
+    </section>
+    <section class="page-section" id="new-bill"><div class="section-heading"><div class="eyebrow">EXPENSE MANAGEMENT</div><h1>Add monthly bill</h1><p class="muted">Enter this month’s utility charges to calculate the boarding total.</p></div>
+      <div class="form-layout"><form class="panel bill-form" id="billForm"><div class="form-title"><div class="form-title-icon">＋</div><div><h2>Monthly expense details</h2><p>All amounts should be entered in Sri Lankan Rupees (LKR).</p></div></div>
+        <label for="billingMonth">Billing month</label><input id="billingMonth" type="month" required>
+        <div class="field-grid"><div><label for="electricity">Electricity bill <span class="required">*</span></label><div class="input-wrap"><span>LKR</span><input id="electricity" type="number" min="0" step="1" placeholder="e.g. 4500" required></div></div><div><label for="waterUnits">Water usage <span class="required">*</span></label><div class="input-wrap units"><input id="waterUnits" type="number" min="0" step="1" placeholder="e.g. 25" required><span>units</span></div></div></div>
+        <div class="water-info"><span>ⓘ</span><div><b>Water charge calculation</b><p>Below 20 units: LKR 100 · 20–50 units: LKR 300 · Above 50 units: LKR 500</p></div></div>
+        <label for="otherExpenses">Other expenses</label><div class="input-wrap"><span>LKR</span><input id="otherExpenses" type="number" min="0" step="1" value="0" required></div>
+        <div class="form-actions"><button type="reset" class="secondary-btn">Clear fields</button><button type="submit" class="primary-btn" id="calculateBtn">Calculate monthly total <span>→</span></button></div><div class="form-message" id="formMessage"></div>
+      </form>
+      <aside class="panel estimate-panel"><div class="estimate-top"><span class="estimate-icon">✧</span><span class="tag">LIVE ESTIMATE</span></div><h3>Your monthly total</h3><div class="estimate-total" id="liveTotal">LKR 25,000</div><p class="muted">Updates as you enter your expenses.</p><div class="estimate-lines"><div><span>Fixed rent</span><b>LKR 25,000</b></div><div><span>Electricity</span><b id="previewElectricity">LKR 0</b></div><div><span>Water charge</span><b id="previewWater">LKR 100</b></div><div><span>Other expenses</span><b id="previewOther">LKR 0</b></div></div><div class="estimate-foot"><span>Estimated amount due</span><b id="previewBottom">LKR 25,100</b></div></aside></div>
+    </section>
+    <section class="page-section" id="history"><div class="section-heading"><div class="eyebrow">YOUR RECORDS</div><h1>Billing history</h1><p class="muted">Review and manage your saved monthly expense records.</p></div><article class="panel history-panel"><div class="panel-heading"><div><h2>All monthly records</h2><p id="historyCount">0 records</p></div><div class="search-box"><span>⌕</span><input id="historySearch" placeholder="Search month..."></div></div><div class="table-wrap"><table><thead><tr><th>BILLING MONTH</th><th>FIXED RENT</th><th>ELECTRICITY</th><th>WATER</th><th>OTHER</th><th>TOTAL</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="7" class="empty-cell">No records found.</td></tr></tbody></table></div></article></section>
+    <footer>© 2026 Haven Boarding Manager <span>Made for simpler property management</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
