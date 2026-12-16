@@ -1,0 +1,18 @@
+services:
+  houserent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: houserent-app
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      DB_PATH: /data/houserent.db
+
+    volumes:
+      - /opt/houserent/data:/data
+
+    restart: unless-stopped
