@@ -3,9 +3,14 @@ import sqlite3
 from pathlib import Path
 import total
 import water_bill
+import os
 
 app = Flask(__name__)
-DB_PATH = Path(__file__).with_name('houserent.db')
+DB_PATH = Path(
+    os.environ.get("DB_PATH", str(Path(__file__).with_name("houserent.db")))
+)
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
 FIXED_RENT = 25000
 
 def db():
@@ -81,6 +86,12 @@ def delete_bill(bill_id):
         return jsonify({'error': 'Record not found.'}), 404
     return jsonify({'success': True})
 
+# Initialize the database when the application starts.
+init_db()
+
 if __name__ == '__main__':
-    init_db()
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(
+        host='0.0.0.0',
+        port=5000,
+        debug=False
+    )
