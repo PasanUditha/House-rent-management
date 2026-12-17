@@ -1,0 +1,60 @@
+name: HouseRent CI-CD Pipeline
+
+# Trigger when code is pushed to main
+on:
+  push:
+    branches:
+      - main
+
+# Avoid overlapping deployments
+concurrency:
+  group: houserent-production
+  cancel-in-progress: false
+
+jobs:
+
+  deploy:
+
+    # Execute on the runner installed in our Linux VM
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+
+      # Step 1: Download the latest repository code
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # Step 2: Validate Python syntax
+      - name: Validate Python code
+        run: |
+          python3 -m compileall -q .
+
+      # Step 3: Build Docker image
+      - name: Build Docker image
+        run: |
+          docker compose build
+
+      # Step 4: Ensure persistent database directory exists
+      - name: Prepare database directory
+        run: |
+          mkdir -p /opt/houserent/data
+
+      # Step 5: Deploy application
+      - name: Deploy application
+        run: |
+          docker compose up -d --remove-orphans
+
+      # Step 6: Verify application
+      - name: Application health check
+        run: |
+          for i in {1..15}; do
+            if curl --fail http://localhost:5000/; then
+              echo "HouseRent application is running!"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Application deployment failed!"
+          docker compose logs
+          exit 1

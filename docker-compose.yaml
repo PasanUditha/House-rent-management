@@ -1,3 +1,4 @@
+name: houserent
 services:
   houserent:
     build:
