@@ -22,7 +22,7 @@ jobs:
 
       # Step 1: Download the latest repository code
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Step 2: Validate Python syntax
       - name: Validate Python code
